@@ -1,0 +1,323 @@
+﻿// Console.WriteLine("Hello, World!");
+// Console.Write("Hello");
+// Console.Write("World");
+
+// Console.WriteLine("HI this is Kurumurthy Marennagari");
+
+// // Task1
+// Console.WriteLine("==============================");
+// Console.WriteLine("This is C# first application");
+// Console.WriteLine("=================================");
+// Console.WriteLine("Hi this is Kurumurthy ");
+// Console.WriteLine("Started learning C#");
+
+//  variables
+using System.ComponentModel;
+using System.Data.SqlTypes;
+using System.Diagnostics;
+using System.Globalization;
+using System.Net.Http.Headers;
+using System.Runtime.InteropServices;
+using System.Security.Principal;
+
+// int Number = 20;
+// char a = 'M';
+// string names = "Kurumurthy";
+// float f = 9894.5f;
+// double d = 738545.8;
+// decimal d1 = 74947m;
+
+// Console.WriteLine($"{Number},{a},{names},{f},{f},{d},{d1}");
+
+
+// Console.WriteLine("Enter Student Details");
+// string name = Console.ReadLine()!;
+// Console.WriteLine(name);
+// string age = Console.ReadLine()!;
+// Console.WriteLine(age);
+// string standard = Console.ReadLine()!;
+// Console.WriteLine(standard);
+
+// const bool T = true;
+// const bool F = false;
+
+// bool flag = false;
+// flag = true;
+// Console.WriteLine(flag);
+
+
+// Console.WriteLine("Student Details:");
+// Console.WriteLine($"Name {name}");
+// Console.WriteLine(Convert.ToInt32(age));
+// Console.WriteLine(standard);
+
+
+// Console.WriteLine("Salary Calculator");
+// Console.Write("Name: ");
+// string name = Console.ReadLine()!;
+// // Console.WriteLine();
+// Console.Write("Salary: ");
+// string salary = Console.ReadLine()!;
+// // Console.WriteLine();
+// Console.Write("Bonus");
+// string bonus = Console.ReadLine()!;
+// // Console.WriteLine();
+
+// Console.WriteLine($"Name {name}");
+// Console.WriteLine($"total {Convert.ToInt32(salary)+Convert.ToInt32(bonus)}");
+// Console.WriteLine($"per 15 days {(Convert.ToInt32(salary)+Convert.ToInt32(bonus))/2}");
+
+
+// Console.WriteLine("============================");
+// Console.WriteLine("Enter Employee Details");
+// Console.WriteLine("==========================++");
+// Console.Write("Name: ");
+// string name = Console.ReadLine()!;
+// Console.Write("Item Purchase: ");
+// string item = Console.ReadLine()!;
+// Console.Write("Enter Item Price: ");
+// decimal price = Convert.ToDecimal(Console.ReadLine()!);
+// Console.Write("Enter number of Items: ");
+// int number = Convert.ToInt32(Console.ReadLine()!);
+// decimal total = price*number;
+// decimal after_dis;
+
+// if (price > 500)
+// {
+// after_dis =total -  total*0.10m;   
+// }
+// else
+// {
+// after_dis =total -  total*0.05m;
+// }
+
+
+
+// Console.WriteLine(name);
+// Console.WriteLine(item);
+// Console.WriteLine(total);
+// Console.WriteLine(after_dis);
+
+
+// int num = 0;
+//  if (num % 2 == 0 && num!=0)
+// {
+//     Console.WriteLine("Eveen");
+// }
+// else if (num==0)
+// {
+//     Console.WriteLine("Number is 0");
+// }
+// else
+// {
+//     Console.WriteLine("Odd");
+// }
+
+// int num1 = Convert.ToInt32(Console.ReadLine()!);
+// int num2 = Convert.ToInt32(Console.ReadLine()!);
+// string op = Console.ReadLine()!;
+// switch (op)
+// {
+//     case "+":
+//     Console.WriteLine(num1+num2);
+//     break;
+    
+//     case "-":
+//     Console.WriteLine(num1-num2);
+//     break;
+//     case "*":
+//     Console.WriteLine(num1*num2);
+//     break;
+//     case "/":
+//     Console.WriteLine(num1/num2);
+//     break;
+//     default:
+//     Console.WriteLine("Invalid operator");
+//     break;
+    
+// }
+
+// for(int i=0; i<=10; i++)
+// {
+//     Console.WriteLine($"The Number is {i}");
+// }
+
+// int i = 0;
+// int n = 1;
+// while (n <= 10)
+// {
+//     Console.WriteLine(n);
+//     i++;
+//     n+=i;
+// }
+
+// int n = 10;
+
+// do
+// {
+//     Console.WriteLine(n);
+//     n+=1;
+// } while (n <= 20);
+
+// int[] numbers = {10,20,30};
+// int [] numbers = new int[10];
+// numbers= [10,20,30,40];
+
+// Console.WriteLine(numbers);
+
+
+// int[] arr = new int[5];
+// for (int i = 0; i < arr.Length; i++)
+// {
+//     int number = Convert.ToInt32(Console.ReadLine()!);
+//     arr[i]=number;
+// }
+// Console.WriteLine($"Your array is {string.Join(" ",arr)}");
+// foreach(int Num in arr)
+// {
+//    Console.WriteLine(Num); 
+// }4
+
+// string name = "Kurumurthy";
+// string sur = "Marennagari";
+// Console.WriteLine(name.ToUpper());
+// Console.WriteLine(name.ToLower());
+// Console.WriteLine(name.EndsWith('y'));
+// Console.WriteLine(name.StartsWith('m'));
+// Console.WriteLine(name.Contains("murthy"));
+// Console.WriteLine(name.Length);
+// Console.WriteLine(name+""+sur);
+
+// Console.WriteLine(name.Length);
+// Console.WriteLine(name.Substring(4,6));
+
+// string name = "Kurumurthy";
+// string revname = "";
+
+// for(int i = 0; i < name.Length; i++)
+// {
+    
+//   revname=name[i]+revname;  
+// }
+// Console.WriteLine(revname);
+
+// static void Method()
+// {
+//     Console.WriteLine("Method called");
+// }
+// Method();
+
+// static string Method(int a, int b)
+// {
+//     int c = a+b;
+//     Console.WriteLine(c);
+//     return "Kurumurthy";
+// }
+// string m = Method(5,20);
+// Console.WriteLine(m);
+// using Sample;
+// namespace Sample
+// {
+//     class Details
+// {
+//     string name = "Murthy";
+//     public static void Method(Details details)
+//     {
+//         Console.WriteLine(details.name);
+//     }
+// }
+
+// }
+
+// class Program
+// {
+//     public static void Main(string[] args)
+//     {
+//         Details obj = new Details();
+//         Details.Method(obj);
+//     }
+// }
+
+// using Sample;
+
+// namespace Sample
+// {
+//     public class Data{
+
+//         string name = "Kurumurthy";
+//         string college = "College";
+
+//         public static void DisplayName(Data data)
+//         {
+//             Console.WriteLine(data.name);
+//         }
+//         public void DisplayCollege()
+//         {
+//             Console.WriteLine(college);
+//         }
+
+//         public static int Marks(int a, int b)
+//         {
+//             return a+b;
+//         }
+        
+//     }
+// }
+
+// class Calling
+// {
+//   public static void Main(String[] args)
+//     {
+//         Data obj = new Data();
+//         Data.DisplayName(obj);
+//         obj.DisplayCollege();
+//         int marks = Data.Marks(10,20);
+//         Console.WriteLine(marks);
+//     }  
+// }
+
+using Sample;
+namespace Sample
+{
+   class Data
+    {
+        // string name = "";
+        // int marks;
+        // public void Details()
+        // {
+        //     Console.WriteLine(name);
+        //     Console.WriteLine(marks);
+        // }
+
+
+        // public static void Main(string[] args)
+        // {
+        //     Data obj = new Data();
+        //     obj.name = "Kurumurthy";
+        //     obj.marks = 20;
+        //     obj.Details();
+        // }
+
+        string name = "";
+        int marks;
+        public Data(string Name,int Marks)
+        {
+           name = Name;
+           marks = Marks; 
+           Console.WriteLine("Constructor called first");
+        }
+
+        public void Details()
+        {
+            Console.WriteLine(name);
+            Console.WriteLine(marks);
+        }
+
+        public static void Main()
+        {
+            Data obj = new Data("Kurumurthy",29);
+            obj.Details();
+
+        }
+    } 
+}
