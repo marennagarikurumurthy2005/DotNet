@@ -18,6 +18,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Net.Http.Headers;
 using System.Runtime.InteropServices;
+using System.Runtime.Serialization;
 using System.Security.Principal;
 
 // int Number = 20;
@@ -300,11 +301,22 @@ namespace Sample
 
         string name = "";
         int marks;
+
+        string name2 = "";
+        int age;
         public Data(string Name,int Marks)
         {
            name = Name;
            marks = Marks; 
            Console.WriteLine("Constructor called first");
+        }
+
+        public Data(Data newdata)
+        {
+            name2 = newdata.name;
+            age = newdata.marks;
+            Console.WriteLine(name2);
+            Console.WriteLine(age);
         }
 
         public void Details()
@@ -317,6 +329,8 @@ namespace Sample
         {
             Data obj = new Data("Kurumurthy",29);
             obj.Details();
+            Data obj2 = new Data(obj);
+        
 
         }
     } 
