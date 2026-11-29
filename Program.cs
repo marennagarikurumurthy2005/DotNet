@@ -278,84 +278,142 @@ using System.Security.Principal;
 //     }  
 // }
 
-using Sample;
-namespace Sample
-{
-   class Data
-    {
-        // string name = "";
-        // int marks;
-        // public void Details()
-        // {
-        //     Console.WriteLine(name);
-        //     Console.WriteLine(marks);
-        // }
+// using Sample;
+// namespace Sample
+// {
+//    class Data
+//     {
+//         // string name = "";
+//         // int marks;
+//         // public void Details()
+//         // {
+//         //     Console.WriteLine(name);
+//         //     Console.WriteLine(marks);
+//         // }
 
 
-        // public static void Main(string[] args)
-        // {
-        //     Data obj = new Data();
-        //     obj.name = "Kurumurthy";
-        //     obj.marks = 20;
-        //     obj.Details();
-        // }
+//         // public static void Main(string[] args)
+//         // {
+//         //     Data obj = new Data();
+//         //     obj.name = "Kurumurthy";
+//         //     obj.marks = 20;
+//         //     obj.Details();
+//         // }
 
-        // string name = "";
-        // int marks;
+//         // string name = "";
+//         // int marks;
 
-        // string name2 = "";
-        // int age;
-        // public Data(string Name,int Marks)
-        // {
-        //    name = Name;
-        //    marks = Marks; 
-        //    Console.WriteLine("Constructor called first");
-        // }
+//         // string name2 = "";
+//         // int age;
+//         // public Data(string Name,int Marks)
+//         // {
+//         //    name = Name;
+//         //    marks = Marks; 
+//         //    Console.WriteLine("Constructor called first");
+//         // }
 
-        // public Data(Data newdata)
-        // {
-        //     name2 = newdata.name;
-        //     age = newdata.marks;
-        //     Console.WriteLine(name2);
-        //     Console.WriteLine(age);
-        // }
+//         // public Data(Data newdata)
+//         // {
+//         //     name2 = newdata.name;
+//         //     age = newdata.marks;
+//         //     Console.WriteLine(name2);
+//         //     Console.WriteLine(age);
+//         // }
 
-        // public void Details()
-        // {
-        //     Console.WriteLine(name);
-        //     Console.WriteLine(marks);
-        // }
+//         // public void Details()
+//         // {
+//         //     Console.WriteLine(name);
+//         //     Console.WriteLine(marks);
+//         // }
 
-        // public static void Main()
-        // {
-        //     Data obj = new Data("Kurumurthy",29);
-        //     obj.Details();
-        //     Data obj2 = new Data(obj);
+//         // public static void Main()
+//         // {
+//         //     Data obj = new Data("Kurumurthy",29);
+//         //     obj.Details();
+//         //     Data obj2 = new Data(obj);
         
 
+//         // }
+
+
+//         private string name = "";
+//         public string Name
+//         {
+//             get{ return name;}
+//             set{ name = value;}
+//         }
+//     } 
+
+//     class Program
+//     {
+//         public static void Main(String[] args)
+//         {
+//         //  Console.WriteLine(args[0]);   
+//         // foreach(string arg in args)
+//         //     {
+//         //         Console.WriteLine(arg);
+//         //     }
+//         Data obj = new Data();
+//         obj.Name = "Murthy";
+//         Console.WriteLine(obj.Name);
+//         }
+//     }
+// }
+
+
+
+// access modifiers
+// using Program;
+//  namespace Program
+// {
+//     class Demo
+//     {
+//         // protected string name = "Murthy";
+//         internal string name = "Murthy";
+//     }
+//     class Below : Demo
+//     {
+        
+//         // public static void Calls(Below below)
+//         public  void Calls()
+
+//         {
+//         //    Demo obj = new Demo(); 
+//            Console.WriteLine(name);
+//         }
+//     }
+//     class Calling
+//     {
+//         public static void Main(String[] args)
+//         {
+//           Below obj = new Below();
+//           obj.Calls();
+//         // Below.Calls(obj);
+            
+//         }
+//     }
+// }
+
+namespace Program
+{
+    class One
+    {
+        // public string name{get;set;} = "";
+        public string name {get;} = "";
+        // public void Sett()
+        // {
+        //     name = "Murthy";
         // }
-
-
-        private string name = "";
-        public string Name
-        {
-            get{ return name;}
-            set{ name = value;}
-        }
-    } 
-
-    class Program
+    }
+    class Two
     {
         public static void Main(String[] args)
         {
-        //  Console.WriteLine(args[0]);   
-        // foreach(string arg in args)
-        //     {
-        //         Console.WriteLine(arg);
-        //     }
-        Data obj = new Data();
-        obj.Name = "Murthy";
-        Console.WriteLine(obj.Name);
+            One obj = new One();
+            // obj.Sett();
+            // obj.name = "Murthy"; 
+            // Console.WriteLine(obj.name);
+
         }
     }
 }
