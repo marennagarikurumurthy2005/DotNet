@@ -15,6 +15,7 @@
 using System.ComponentModel;
 using System.Data.SqlTypes;
 using System.Diagnostics;
+using System.Dynamic;
 using System.Globalization;
 using System.Net.Http.Headers;
 using System.Runtime.InteropServices;
@@ -299,39 +300,62 @@ namespace Sample
         //     obj.Details();
         // }
 
-        string name = "";
-        int marks;
+        // string name = "";
+        // int marks;
 
-        string name2 = "";
-        int age;
-        public Data(string Name,int Marks)
-        {
-           name = Name;
-           marks = Marks; 
-           Console.WriteLine("Constructor called first");
-        }
+        // string name2 = "";
+        // int age;
+        // public Data(string Name,int Marks)
+        // {
+        //    name = Name;
+        //    marks = Marks; 
+        //    Console.WriteLine("Constructor called first");
+        // }
 
-        public Data(Data newdata)
-        {
-            name2 = newdata.name;
-            age = newdata.marks;
-            Console.WriteLine(name2);
-            Console.WriteLine(age);
-        }
+        // public Data(Data newdata)
+        // {
+        //     name2 = newdata.name;
+        //     age = newdata.marks;
+        //     Console.WriteLine(name2);
+        //     Console.WriteLine(age);
+        // }
 
-        public void Details()
-        {
-            Console.WriteLine(name);
-            Console.WriteLine(marks);
-        }
+        // public void Details()
+        // {
+        //     Console.WriteLine(name);
+        //     Console.WriteLine(marks);
+        // }
 
-        public static void Main()
-        {
-            Data obj = new Data("Kurumurthy",29);
-            obj.Details();
-            Data obj2 = new Data(obj);
+        // public static void Main()
+        // {
+        //     Data obj = new Data("Kurumurthy",29);
+        //     obj.Details();
+        //     Data obj2 = new Data(obj);
         
 
+        // }
+
+
+        private string name = "";
+        public string Name
+        {
+            get{ return name;}
+            set{ name = value;}
         }
     } 
+
+    class Program
+    {
+        public static void Main(String[] args)
+        {
+        //  Console.WriteLine(args[0]);   
+        // foreach(string arg in args)
+        //     {
+        //         Console.WriteLine(arg);
+        //     }
+        Data obj = new Data();
+        obj.Name = "Murthy";
+        Console.WriteLine(obj.Name);
+        }
+    }
 }
