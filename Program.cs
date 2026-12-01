@@ -21,6 +21,7 @@ using System.Net.Http.Headers;
 using System.Runtime.InteropServices;
 using System.Runtime.Serialization;
 using System.Security.Principal;
+using System.Xml;
 
 // int Number = 20;
 // char a = 'M';
@@ -123,7 +124,7 @@ using System.Security.Principal;
 //     case "+":
 //     Console.WriteLine(num1+num2);
 //     break;
-    
+
 //     case "-":
 //     Console.WriteLine(num1-num2);
 //     break;
@@ -136,7 +137,7 @@ using System.Security.Principal;
 //     default:
 //     Console.WriteLine("Invalid operator");
 //     break;
-    
+
 // }
 
 // for(int i=0; i<=10; i++)
@@ -198,7 +199,7 @@ using System.Security.Principal;
 
 // for(int i = 0; i < name.Length; i++)
 // {
-    
+
 //   revname=name[i]+revname;  
 // }
 // Console.WriteLine(revname);
@@ -262,7 +263,7 @@ using System.Security.Principal;
 //         {
 //             return a+b;
 //         }
-        
+
 //     }
 // }
 
@@ -331,7 +332,7 @@ using System.Security.Principal;
 //         //     Data obj = new Data("Kurumurthy",29);
 //         //     obj.Details();
 //         //     Data obj2 = new Data(obj);
-        
+
 
 //         // }
 
@@ -373,7 +374,7 @@ using System.Security.Principal;
 //     }
 //     class Below : Demo
 //     {
-        
+
 //         // public static void Calls(Below below)
 //         public  void Calls()
 
@@ -389,31 +390,241 @@ using System.Security.Principal;
 //           Below obj = new Below();
 //           obj.Calls();
 //         // Below.Calls(obj);
-            
+
 //         }
 //     }
 // }
 
-namespace Program
+// namespace Program
+// {
+//     class One
+//     {
+//         // public string name{get;set;} = "";
+//         public string name {get;} = "";
+//         // public void Sett()
+//         // {
+//         //     name = "Murthy";
+//         // }
+//     }
+//     class Two
+//     {
+//         public static void Main(String[] args)
+//         {
+//             One obj = new One();
+//             // obj.Sett();
+//             // obj.name = "Murthy"; 
+//             // Console.WriteLine(obj.name);
+
+//         }
+//     }
+// }
+
+
+// namespace FirstCsharpApp
+// {
+//     class One
+//     {
+//       public string name = "Kurumurthy";
+
+//       public int age = 10;
+
+//     //   public int Age{get{return age;} private set{age = value;}}
+//       public decimal balance{get; private set;} = 56;
+
+//       public void Deposite(decimal amount)
+//         {
+//           if (amount > 0){
+//                 balance+=amount;
+//             }  
+//         }
+//         public void Withdraw(decimal amount)
+//         {
+//             if (amount>0 && amount < balance)
+//             {
+//                 balance-=amount;
+//             }
+//         }
+
+
+//     }
+//     class Two
+//     {
+//         public static void Main(String[] args)
+//         {
+//             One obj = new One();
+//             Console.WriteLine(obj.balance);
+//             obj.Deposite(100);
+//             Console.WriteLine(obj.balance);
+//             obj.Withdraw(50);
+//             Console.WriteLine(obj.balance);
+//         }
+//     }
+
+// }
+
+
+// namespace FirstCsharpApp
+// {
+//     class One
+//     {
+//         public string name {get; set;} = "";
+//         public int age {get; set;}
+
+//         public void Display()
+//         {
+//             Console.WriteLine($"{name},{age}");
+//         }
+//     }
+//     class Two : One
+//     {
+//         public int num {get;set;}
+//     }
+
+//     class Three
+//     {
+
+//         public static void Main(String[] args)
+//         {
+//            Two obj = new Two();
+//            obj.name = "Murthy";
+//            obj.age = 21;
+//            obj.num = 568;
+//            obj.Display();
+//            Console.WriteLine(obj.num);
+//         }
+//     }
+
+// }
+
+
+// namespace FirstCsharpApp
+// {
+//     class Animal
+//     {
+//         public virtual void MakeSound(){
+//             Console.WriteLine("Animal Sound");
+            
+//         }
+//     }
+//     class Dog : Animal
+//     {
+//         public override void MakeSound()
+//         {
+//             Console.WriteLine("Dog sound");
+//         }
+//     }
+//     class Cat : Animal
+//     {
+//         public override void MakeSound()
+//         {
+//             Console.WriteLine("cat sounds");
+//         }
+//     }
+
+//     class Calling
+//     {
+//         public static void Main(String[] args)
+//         {
+//             Animal obj = new Animal();
+//             obj.MakeSound();
+//             Animal obj1 = new Dog();
+//             Animal obj2 = new Cat();
+//             obj1.MakeSound();
+//             obj2.MakeSound();
+//         }
+//     }
+// }
+
+// namespace FirstCsharpApp
+// {
+//     abstract class One
+//     {
+//         abstract public void Display();
+//     }
+
+//     class Two : One
+//     {
+//         public override void Display()
+//         {
+//             Console.WriteLine("This is two");
+//         }
+//     }
+
+//     class Calling
+//     {
+//         public static void Main(String[] args)
+//         {
+//             Two obj = new Two();
+//             obj.Display();
+//         }
+//     }
+// }
+
+// namespace FirstCsharpApp
+// {
+//     abstract class Payment
+//     {
+//         abstract public void Pay(decimal amount);
+//     }
+
+//     class UPI:Payment
+//     {
+//         public override void Pay(decimal amount)
+//         {
+//             Console.WriteLine($"{amount} paid through UPI");
+//         }
+//     }
+//     class Cash : Payment
+//     {
+//         public override void Pay(decimal amount)
+//         {
+//             Console.WriteLine($"{amount} paid through Cash");
+//         }
+//     }
+//     class Money
+//     {
+//         public static void Main(String[] args)
+//         {
+//             Payment obj1 = new UPI();
+//             Payment obj2 = new Cash();
+//             obj1.Pay(1000);
+//         }
+//     }
+// }
+
+namespace FirstCsharpApp
 {
-    class One
+    interface Payment
     {
-        // public string name{get;set;} = "";
-        public string name {get;} = "";
-        // public void Sett()
-        // {
-        //     name = "Murthy";
-        // }
+        void Pay(decimal amount);
     }
-    class Two
+    class UPI : Payment
+    {
+        public void Pay(decimal amount)
+        {
+           Console.WriteLine($"{amount} paid through UPI"); 
+        }
+    }
+    class Cash : Payment
+    {
+        public void Pay(decimal amount)
+        {
+           Console.WriteLine($"{amount} paid through Cash"); 
+        }
+    }
+
+    public class Money
     {
         public static void Main(String[] args)
         {
-            One obj = new One();
-            // obj.Sett();
-            // obj.name = "Murthy"; 
-            // Console.WriteLine(obj.name);
-
+            Payment obj = new UPI();
+            Payment obj2 = new Cash();
+            obj.Pay(10000);
         }
     }
+
 }
+
+
+
+// 1 abstract parent - 100+2 abstrcat method -> 100 child { implemnt} (abstrcat parent inherit)
