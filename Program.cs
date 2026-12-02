@@ -20,6 +20,7 @@ using System.Globalization;
 using System.Net.Http.Headers;
 using System.Runtime.InteropServices;
 using System.Runtime.Serialization;
+using System.Security.Cryptography.X509Certificates;
 using System.Security.Principal;
 using System.Xml;
 
@@ -592,39 +593,133 @@ using System.Xml;
 //     }
 // }
 
-namespace FirstCsharpApp
-{
-    interface Payment
-    {
-        void Pay(decimal amount);
-    }
-    class UPI : Payment
-    {
-        public void Pay(decimal amount)
-        {
-           Console.WriteLine($"{amount} paid through UPI"); 
-        }
-    }
-    class Cash : Payment
-    {
-        public void Pay(decimal amount)
-        {
-           Console.WriteLine($"{amount} paid through Cash"); 
-        }
-    }
+// namespace FirstCsharpApp
+// {
+//     interface Payment
+//     {
+//         void Pay(decimal amount);
+//     }
+//     class UPI : Payment
+//     {
+//         public void Pay(decimal amount)
+//         {
+//            Console.WriteLine($"{amount} paid through UPI"); 
+//         }
+//     }
+//     class Cash : Payment
+//     {
+//         public void Pay(decimal amount)
+//         {
+//            Console.WriteLine($"{amount} paid through Cash"); 
+//         }
+//     }
 
-    public class Money
-    {
-        public static void Main(String[] args)
-        {
-            Payment obj = new UPI();
-            Payment obj2 = new Cash();
-            obj.Pay(10000);
-        }
-    }
+//     public class Money
+//     {
+//         public static void Main(String[] args)
+//         {
+//             Payment obj = new UPI();
+//             Payment obj2 = new Cash();
+//             obj.Pay(10000);
+//         }
+//     }
 
-}
+// }
 
+
+// namespace FirstCsharpApp
+// {
+//     class One
+//     {
+//         public int num;
+//         public One(){
+//             Console.WriteLine("Con1");
+//             num = 10;
+//             // int date = 10;   
+//         }
+
+//     }
+//     class Two:One{
+//         public Two(){
+//             System.Console.WriteLine(5);
+//             Console.WriteLine("Con2");
+//             System.Console.WriteLine("con3");
+//             System.Console.WriteLine(3);
+//             One obj = new One();
+//             System.Console.WriteLine(4);
+//             // System.Console.WriteLine(obj.num);
+//             // System.Console.WriteLine();
+            
+//         }   
+//     }
+//     class Calling
+//     {
+//         public static void Main(String[] args)
+//         {
+//             System.Console.WriteLine(2);
+//             Two obj = new Two();
+//             System.Console.WriteLine(1);
+//         }
+//     }
+// }
 
 
 // 1 abstract parent - 100+2 abstrcat method -> 100 child { implemnt} (abstrcat parent inherit)
+
+
+// base keyword
+
+// namespace FirstCsharpApp
+// {
+//     class One
+//     {   
+//         string Name;
+//         public One(string name)
+//         {
+//             System.Console.WriteLine(name);
+//             this.Name = name;
+//             System.Console.WriteLine(Name);
+//         }
+        
+//     }
+//     class Two:One
+//     {
+//        public Two(int num, string name) : base(name)
+//         {
+//             System.Console.WriteLine(num);
+//         } 
+//     }
+//     class Calling
+//     {
+//         public static void Main(String[] args)
+//         {
+//             Two obj = new Two(10,"Murthy");
+//         }
+//     }
+// }
+
+namespace FirstCsharpApp
+{
+    abstract class One
+    {
+        public virtual void Med()
+        {
+            System.Console.WriteLine(1);
+        }
+    }
+    class Two:One
+    {
+        public new void Med()
+        {
+          System.Console.WriteLine(2);  
+        }
+    } 
+    class Calling
+    {
+        public static void Main(String[] args)
+        {
+            One obj = new Two();
+            obj.Med();
+        }
+    }
+}
