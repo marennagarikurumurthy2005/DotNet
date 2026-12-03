@@ -23,6 +23,7 @@ using System.Runtime.Serialization;
 using System.Security.Cryptography.X509Certificates;
 using System.Security.Principal;
 using System.Xml;
+using System.Collections.Generic;
 
 // int Number = 20;
 // char a = 'M';
@@ -724,61 +725,74 @@ using System.Xml;
 //     }
 // }
 
-namespace FirstCsharpApp
-{
-    public interface INotification
-    {
-        public void Send(string msg);
-    }
-    public interface Getting
-    {
-        public void Fail();
-    }
-    public class Multi : Getting, INotification
-    {
-        public void Send(string msg)
-        {
-            System.Console.WriteLine(msg);
-        }
-        public void Fail()
-        {
-            System.Console.WriteLine("Failed");
-        }
-    }
+// namespace FirstCsharpApp
+// {
+//     public interface INotification
+//     {
+//         public void Send(string msg);
+//     }
+//     public interface Getting
+//     {
+//         public void Fail();
+//     }
+//     public class Multi : Getting, INotification
+//     {
+//         public void Send(string msg)
+//         {
+//             System.Console.WriteLine(msg);
+//         }
+//         public void Fail()
+//         {
+//             System.Console.WriteLine("Failed");
+//         }
+//     }
 
-    public class Whatsapp : INotification
-    {
-        public void Send(string msg)
-        {
-            System.Console.WriteLine(msg);
-        }
-    }
-    public class Insta : INotification
-    {
-        public void Send(string msg)
-        {
-            System.Console.WriteLine(msg);
-        }
-    }
-    public class Notification
-    {
-        public void Notify(INotification notification,string msg)
-        {
-            notification.Send(msg);
-        }
-    }
-    public class Final
-    {
-        public static void Main(String[] args)
-        {
-            Notification obj = new Notification();
-            INotification ref1 = new Whatsapp();
-            INotification ref2 = new Insta();
-            obj.Notify(ref1,"Whatsapp");
-            obj.Notify(ref2,"Insta");
-            Multi ref4 = new Multi();
-            ref4.Fail();
-            ref4.Send("Its Ok");
-        }
-    }
-}
+//     public class Whatsapp : INotification
+//     {
+//         public void Send(string msg)
+//         {
+//             System.Console.WriteLine(msg);
+//         }
+//     }
+//     public class Insta : INotification
+//     {
+//         public void Send(string msg)
+//         {
+//             System.Console.WriteLine(msg);
+//         }
+//     }
+//     public class Notification
+//     {
+//         public void Notify(INotification notification,string msg)
+//         {
+//             notification.Send(msg);
+//         }
+//     }
+//     public class Final
+//     {
+//         public static void Main(String[] args)
+//         {
+//             Notification obj = new Notification();
+//             INotification ref1 = new Whatsapp();
+//             INotification ref2 = new Insta();
+//             obj.Notify(ref1,"Whatsapp");
+//             obj.Notify(ref2,"Insta");
+//             Multi ref4 = new Multi();
+//             ref4.Fail();
+//             ref4.Send("Its Ok");
+//         }
+//     }
+// }
+
+//creating arr 
+// int[] arr = new int[10];
+
+// creating list
+
+List<int> names = new List<int>();
+// add,update,remove,access
+names.Add(10);
+names.Add(20);
+System.Console.WriteLine(names.Count);
+System.Console.WriteLine(string.Join(",",names));
+
