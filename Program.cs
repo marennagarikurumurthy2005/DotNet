@@ -698,28 +698,87 @@ using System.Xml;
 //     }
 // }
 
+// namespace FirstCsharpApp
+// {
+//     abstract class One
+//     {
+//         public virtual void Med()
+//         {
+//             System.Console.WriteLine(1);
+//         }
+//     }
+//     class Two:One
+//     {
+//         public new void Med()
+//         {
+//           System.Console.WriteLine(2);  
+//         }
+//     } 
+//     class Calling
+//     {
+//         public static void Main(String[] args)
+//         {
+//             One obj = new Two();
+//             obj.Med();
+//         }
+//     }
+// }
+
 namespace FirstCsharpApp
 {
-    abstract class One
+    public interface INotification
     {
-        public virtual void Med()
+        public void Send(string msg);
+    }
+    public interface Getting
+    {
+        public void Fail();
+    }
+    public class Multi : Getting, INotification
+    {
+        public void Send(string msg)
         {
-            System.Console.WriteLine(1);
+            System.Console.WriteLine(msg);
+        }
+        public void Fail()
+        {
+            System.Console.WriteLine("Failed");
         }
     }
-    class Two:One
+
+    public class Whatsapp : INotification
     {
-        public new void Med()
+        public void Send(string msg)
         {
-          System.Console.WriteLine(2);  
+            System.Console.WriteLine(msg);
         }
-    } 
-    class Calling
+    }
+    public class Insta : INotification
+    {
+        public void Send(string msg)
+        {
+            System.Console.WriteLine(msg);
+        }
+    }
+    public class Notification
+    {
+        public void Notify(INotification notification,string msg)
+        {
+            notification.Send(msg);
+        }
+    }
+    public class Final
     {
         public static void Main(String[] args)
         {
-            One obj = new Two();
-            obj.Med();
+            Notification obj = new Notification();
+            INotification ref1 = new Whatsapp();
+            INotification ref2 = new Insta();
+            obj.Notify(ref1,"Whatsapp");
+            obj.Notify(ref2,"Insta");
+            Multi ref4 = new Multi();
+            ref4.Fail();
+            ref4.Send("Its Ok");
         }
     }
 }
