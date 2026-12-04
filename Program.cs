@@ -789,10 +789,58 @@ using System.Collections.Generic;
 
 // creating list
 
-List<int> names = new List<int>();
-// add,update,remove,access
-names.Add(10);
-names.Add(20);
-System.Console.WriteLine(names.Count);
-System.Console.WriteLine(string.Join(",",names));
+// List<int> names = new List<int>();
+// // add,update,remove,access
+// names.Add(10);
+// names.Add(20);
+// System.Console.WriteLine(names.Count);
+// System.Console.WriteLine(string.Join(",",names));
 
+
+// int[] arr = new int[2];
+// arr = [1,2,3];
+// System.Console.WriteLine(arr);
+// foreach (int num in arr){
+//     System.Console.WriteLine(num);
+// }
+
+
+// List<int> nums = new List<int>();
+// for(int i = 0; i <= 10; i++)
+// {
+//     nums.Add(i);
+// }
+// System.Console.WriteLine(string.Join(",",nums));
+
+// Dictionary<string,int> dici = new Dictionary<string, int>();
+// for(int i = 0; i <= 10; i++)
+// {
+//     dici.Add($"{i}",i);
+// }
+
+// foreach(var data in dici)
+// {
+//     System.Console.WriteLine(data);   
+// }
+// if (dici.TryGetValue("10",out int num))
+// {
+//     System.Console.WriteLine(num);
+// }
+// else
+// {
+//     System.Console.WriteLine("key not found");
+// }
+
+HashSet<int> num = new HashSet<int>();
+for(int i = 0; i <= 1; i++)
+{
+    num.Add(10);
+    num.Add(20);
+    num.Add(50);
+    num.Add(30);
+    num.Add(10);
+}
+foreach(int data in num)
+{
+    System.Console.WriteLine(data);
+}
