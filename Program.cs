@@ -831,16 +831,63 @@ using System.Collections.Generic;
 //     System.Console.WriteLine("key not found");
 // }
 
-HashSet<int> num = new HashSet<int>();
-for(int i = 0; i <= 1; i++)
+// HashSet<int> num = new HashSet<int>();
+// for(int i = 0; i <= 1; i++)
+// {
+//     num.Add(10);
+//     num.Add(20);
+//     num.Add(50);
+//     num.Add(30);
+//     num.Add(10);
+// }
+// foreach(int data in num)
+// {
+//     System.Console.WriteLine(data);
+// }
+
+
+// Queue<string> names = new Queue<string>();
+// names.Enqueue("Murthy");
+// names.Enqueue("Someone");
+// names.Enqueue("all");
+// names.Enqueue("Why");
+// foreach(string name in names)
+// {
+//     System.Console.WriteLine(name);
+// }
+// string deleted = names.Dequeue();
+// foreach(string name in names)
+// {
+//     System.Console.WriteLine(name);
+// }
+
+// System.Console.WriteLine(names.Peek());
+// System.Console.WriteLine(deleted);
+// names.Clear();
+// foreach(string name in names)
+// {
+//     System.Console.WriteLine(name);
+// }
+// names.Dequeue();
+
+
+Stack<string> names = new Stack<string>();
+names.Push("Friends");
+names.Push("Love");
+names.Push("Ocean");
+names.Push("dreams");
+names.Push("Art");
+names.Push("Artist");
+
+names.Clear();
+
+foreach(string name in names)
 {
-    num.Add(10);
-    num.Add(20);
-    num.Add(50);
-    num.Add(30);
-    num.Add(10);
+    System.Console.WriteLine(name);
 }
-foreach(int data in num)
+string deleted = names.Pop();
+foreach(string name in names)
 {
-    System.Console.WriteLine(data);
+    System.Console.WriteLine(name);
 }
+System.Console.WriteLine(deleted);
