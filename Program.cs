@@ -871,23 +871,49 @@ using System.Collections.Generic;
 // names.Dequeue();
 
 
-Stack<string> names = new Stack<string>();
-names.Push("Friends");
-names.Push("Love");
-names.Push("Ocean");
-names.Push("dreams");
-names.Push("Art");
-names.Push("Artist");
+// Stack<string> names = new Stack<string>();
+// names.Push("Friends");
+// names.Push("Love");
+// names.Push("Ocean");
+// names.Push("dreams");
+// names.Push("Art");
+// names.Push("Artist");
 
-names.Clear();
+// names.Clear();
 
-foreach(string name in names)
+// foreach(string name in names)
+// {
+//     System.Console.WriteLine(name);
+// }   
+// string deleted = names.Pop();
+// foreach(string name in names)
+// {
+//     System.Console.WriteLine(name);
+// }
+// System.Console.WriteLine(deleted);
+
+
+namespace FirstCsharpApp
 {
-    System.Console.WriteLine(name);
+    class Creating
+    {
+        public void Dynamic<T>(T value)
+        {
+            System.Console.WriteLine(value);
+        }
+    }
+    class Visual
+    {
+        public static void Main(String[] args)
+        {
+            Creating obj = new Creating();
+            obj.Dynamic<int>(24);
+            obj.Dynamic<string>("Murthy");
+            obj.Dynamic<string>("Jersey No $0");
+            obj.Dynamic<decimal>(9.3m);
+            obj.Dynamic<bool>(true);
+            obj.Dynamic<float>(19.09f);
+
+    }
 }
-string deleted = names.Pop();
-foreach(string name in names)
-{
-    System.Console.WriteLine(name);
 }
-System.Console.WriteLine(deleted);
