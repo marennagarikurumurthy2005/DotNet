@@ -893,27 +893,206 @@ using System.Collections.Generic;
 // System.Console.WriteLine(deleted);
 
 
+// namespace FirstCsharpApp
+// {
+//     class Creating
+//     {
+//         public void Dynamic<T>(T value)
+//         {
+//             System.Console.WriteLine(value);
+//         }
+//     }
+//     class Visual
+//     {
+//         public static void Main(String[] args)
+//         {
+//             Creating obj = new Creating();
+//             obj.Dynamic<int>(24);
+//             obj.Dynamic<string>("Murthy");
+//             obj.Dynamic<string>("Jersey No $0");
+//             obj.Dynamic<decimal>(9.3m);
+//             obj.Dynamic<bool>(true);
+//             obj.Dynamic<float>(19.09f);
+
+//     }
+// }
+// }  
+
+// namespace FirstCsharpApp{
+//     class One<Gat>
+//     {
+//         public Gat Something;
+//         public void Med()
+//         {
+//             System.Console.WriteLine(Something);
+//         }
+//     }
+//     class Calling
+//     {
+//         public static void Main(String[] args)
+//         {
+//             One<string> strobj = new One<string>();
+//             One<int> intobj = new One<int>();
+//             strobj.Something = "Murthy";
+//             intobj.Something=15;
+//             strobj.Med();
+//             intobj.Med();
+//         }
+//     }
+// }
+
+// namespace FirstCsharpApp
+// {
+//     class One<T> where T : class
+//     {
+//         public T Value;
+//         public void Med()
+//         {
+//             System.Console.WriteLine(Value);
+//         }
+//     }
+//     class Two
+//     {
+//         public static void Main(String[] args)
+//         {
+//               One<String> obj = new One<string>();
+//               obj.Value = "Murthy";
+//               obj.Med();
+
+//         }
+//     }
+// }
+
+
+// namespace FirstCsharpApp
+// {
+//     class One<T> where T : struct
+//     {
+//         public T Value;
+//         public void Med()
+//         {
+//             System.Console.WriteLine(Value);
+//         }
+//     }
+//     class Two
+//     {
+//         public static void Main(String[] args)
+//         {
+//               One<int> obj = new One<int>();
+//               obj.Value = 10;
+//               obj.Med();
+              
+//         }
+//     }
+// }
+
+
+// namespace FirstCsharpApp
+// {
+//     class One<T> where T : new()
+//     {
+//         // public T Value;
+//         public T Med()
+//         {
+//             return new T();
+//         }
+//     }
+//     class Three
+//     {
+//         public Three()
+//         {
+//             System.Console.WriteLine("Hello world");
+//         }
+//     }
+//     class Two
+//     {
+//         public static void Main(String[] args)
+//         {
+//             // Three obj2 = new Three();
+            
+//               One<Three> obj = new One<Three>();
+//             //   obj.Value = "Murthy";
+//               obj.Med();
+              
+//         }
+//     }
+// }
+
+
+// namespace FirstCsharpApp
+// {
+//     class Animal
+//     {
+//         public void Med()
+//         {
+//             System.Console.WriteLine(10);
+//         }
+//     }
+//     class Dog : Animal
+//     {
+        
+//     }
+//     class Cat : Animal
+//     {
+        
+//     }
+
+//     class AnimalSound<T> where T : Animal
+//     {
+//         public void Sound(T value)
+//         {
+//             value.Med();
+//         }
+//     }
+
+//     class Calling
+//     {
+//         public static void Main(String[] args)
+//         {
+//             AnimalSound<Dog> obj = new AnimalSound<Dog>();
+//             obj.Sound(new Dog());
+//             // AnimalSound<Cat> obj2 = new AnimalSound<Cat>();
+//             // obj2.Sound(new Cat());
+            
+//         }
+//     }
+// }
+
+
 namespace FirstCsharpApp
 {
-    class Creating
+    interface IPayment
     {
-        public void Dynamic<T>(T value)
+        void Pay();
+    }
+    class UPI : IPayment
+    {
+        public void Pay()
         {
-            System.Console.WriteLine(value);
+            System.Console.WriteLine("UPI");
         }
     }
-    class Visual
+    class Cash : IPayment
+    {
+       public void Pay()
+        {
+            System.Console.WriteLine("Cash");
+        } 
+    }
+
+    class Senter<T> where T : IPayment
+    {
+        public void Payment(T value)
+        {
+            value.Pay();
+        }
+    }
+    class Calling
     {
         public static void Main(String[] args)
         {
-            Creating obj = new Creating();
-            obj.Dynamic<int>(24);
-            obj.Dynamic<string>("Murthy");
-            obj.Dynamic<string>("Jersey No $0");
-            obj.Dynamic<decimal>(9.3m);
-            obj.Dynamic<bool>(true);
-            obj.Dynamic<float>(19.09f);
-
+            Senter<UPI> obj = new Senter<UPI>();
+            obj.Payment(new UPI());
+        }
     }
-}
 }
