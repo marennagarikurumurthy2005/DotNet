@@ -1059,40 +1059,71 @@ using System.Collections.Generic;
 // }
 
 
+// namespace FirstCsharpApp
+// {
+//     interface IEmployee
+//     {
+//         void Display();
+//     }
+//     class Developer : IEmployee
+//     {
+//         public Developer()
+//         {
+            
+//         }
+//          public void Display()
+//         {
+//             System.Console.WriteLine("Developer");
+//         }
+//     }
+
+//     class EmployeeManager<T> where T:class, IEmployee, new()
+//     {
+//         T employee(T value)
+//         {
+//             return new T();
+//         }
+//     }
+
+//     class Calling
+//     {
+//         public static void Main(String[] args)
+//         {
+//             EmployeeManager<Developer> obj = new EmployeeManager<Developer>();
+            
+            
+//         }
+//     }
+// }
+
 namespace FirstCsharpApp
 {
-    interface IPayment
+    class One
     {
-        void Pay();
-    }
-    class UPI : IPayment
-    {
-        public void Pay()
+        string name{get;set;} = "";
+        public One(string Name)
         {
-            System.Console.WriteLine("UPI");
+            name = Name;
         }
     }
-    class Cash : IPayment
+    class Two
     {
-       public void Pay()
+        public void Employee(IEnumerable<One> oneo)
         {
-            System.Console.WriteLine("Cash");
-        } 
+            foreach (One one in oneo)
+            {
+                System.Console.WriteLine(one);
+            }
+        }
     }
 
-    class Senter<T> where T : IPayment
-    {
-        public void Payment(T value)
-        {
-            value.Pay();
-        }
-    }
     class Calling
     {
-        public static void Main(String[] args)
+        public static void Main(String[] arg)
         {
-            Senter<UPI> obj = new Senter<UPI>();
-            obj.Payment(new UPI());
+            Two obj = new Two();
+            
+
         }
     }
 }
