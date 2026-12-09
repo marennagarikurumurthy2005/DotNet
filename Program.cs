@@ -1096,34 +1096,109 @@ using System.Collections.Generic;
 //     }
 // }
 
+// namespace FirstCsharpApp
+// {
+//     class One
+//     {
+//         string name{get;set;} = "";
+//         public One(string Name)
+//         {
+//             name = Name;
+//         }
+//     }
+//     class Two
+//     {
+//         public void Employee(IEnumerable<One> oneo)
+//         {
+//             foreach (One one in oneo)
+//             {
+//                 System.Console.WriteLine(one);
+//             }
+//         }
+//     }
+
+//     class Calling
+//     {
+//         public static void Main(String[] arg)
+//         {
+//             Two obj = new Two();
+            
+
+//         }
+//     }
+// }
+
+// namespace FirstCsharpApp
+// {
+//     class One
+//     {
+//         public string Name{get;set;} = "";
+//         public One(string name)
+//         {
+//             Name = name;
+//         }
+//     }
+//     class Two
+//     {
+//         static void Display(IEnumerable<One> ones)
+//         {
+//             foreach(One d in ones)
+//             {
+//                 System.Console.WriteLine(d.Name);
+//             }
+//         }
+//         public static void Main(String[] args)
+//         {
+//             List<One> data = new List<One>()
+//             {
+//                 new One("Murthy"),
+//                 new One("Salaar"),
+//                 new One("Data")
+//             };
+//             Display(data);
+//         }
+//     }
+// }
+
+
 namespace FirstCsharpApp
 {
-    class One
+    class One : IComparable<One>
     {
-        string name{get;set;} = "";
-        public One(string Name)
+        string name{get;set;}="";
+        int age{get;set;}
+        public One(string Name, int Age)
         {
             name = Name;
+            age = Age;
         }
-    }
-    class Two
-    {
-        public void Employee(IEnumerable<One> oneo)
+
+        public int CompareTo(One ? other)
         {
-            foreach (One one in oneo)
+            if (other == null){
+                return 1;
+
+            }
+            else
             {
-                System.Console.WriteLine(one);
+                return age.CompareTo(other.age);
+            }
+        }
+
+        public static void Main(String[] arg)
+        {
+            List<One> data = new List<One>()
+            {
+              new One("Murthy",24),
+              new One("Thanu",40),
+              new One("evaro",000)  
+            };
+            data.Sort();
+            foreach(One one in data)
+            {
+                System.Console.WriteLine($"{one.name}-{one.age}");
             }
         }
     }
 
-    class Calling
-    {
-        public static void Main(String[] arg)
-        {
-            Two obj = new Two();
-            
-
-        }
-    }
 }
