@@ -24,6 +24,8 @@ using System.Security.Cryptography.X509Certificates;
 using System.Security.Principal;
 using System.Xml;
 using System.Collections.Generic;
+using System.Net.Sockets;
+using System.Collections.ObjectModel;
 
 // int Number = 20;
 // char a = 'M';
@@ -505,7 +507,7 @@ using System.Collections.Generic;
 //     {
 //         public virtual void MakeSound(){
 //             Console.WriteLine("Animal Sound");
-            
+
 //         }
 //     }
 //     class Dog : Animal
@@ -650,7 +652,7 @@ using System.Collections.Generic;
 //             System.Console.WriteLine(4);
 //             // System.Console.WriteLine(obj.num);
 //             // System.Console.WriteLine();
-            
+
 //         }   
 //     }
 //     class Calling
@@ -681,7 +683,7 @@ using System.Collections.Generic;
 //             this.Name = name;
 //             System.Console.WriteLine(Name);
 //         }
-        
+
 //     }
 //     class Two:One
 //     {
@@ -981,7 +983,7 @@ using System.Collections.Generic;
 //               One<int> obj = new One<int>();
 //               obj.Value = 10;
 //               obj.Med();
-              
+
 //         }
 //     }
 // }
@@ -1009,11 +1011,11 @@ using System.Collections.Generic;
 //         public static void Main(String[] args)
 //         {
 //             // Three obj2 = new Three();
-            
+
 //               One<Three> obj = new One<Three>();
 //             //   obj.Value = "Murthy";
 //               obj.Med();
-              
+
 //         }
 //     }
 // }
@@ -1030,11 +1032,11 @@ using System.Collections.Generic;
 //     }
 //     class Dog : Animal
 //     {
-        
+
 //     }
 //     class Cat : Animal
 //     {
-        
+
 //     }
 
 //     class AnimalSound<T> where T : Animal
@@ -1053,7 +1055,7 @@ using System.Collections.Generic;
 //             obj.Sound(new Dog());
 //             // AnimalSound<Cat> obj2 = new AnimalSound<Cat>();
 //             // obj2.Sound(new Cat());
-            
+
 //         }
 //     }
 // }
@@ -1069,7 +1071,7 @@ using System.Collections.Generic;
 //     {
 //         public Developer()
 //         {
-            
+
 //         }
 //          public void Display()
 //         {
@@ -1090,8 +1092,8 @@ using System.Collections.Generic;
 //         public static void Main(String[] args)
 //         {
 //             EmployeeManager<Developer> obj = new EmployeeManager<Developer>();
-            
-            
+
+
 //         }
 //     }
 // }
@@ -1122,7 +1124,7 @@ using System.Collections.Generic;
 //         public static void Main(String[] arg)
 //         {
 //             Two obj = new Two();
-            
+
 
 //         }
 //     }
@@ -1161,44 +1163,113 @@ using System.Collections.Generic;
 // }
 
 
+// namespace FirstCsharpApp
+// {
+//     class One : IComparable<One>
+//     {
+//         string name{get;set;}="";
+//         int age{get;set;}
+//         public One(string Name, int Age)
+//         {
+//             name = Name;
+//             age = Age;
+//         }
+
+//         public int CompareTo(One ? other)
+//         {
+//             if (other == null){
+//                 return 1;
+
+//             }
+//             else
+//             {
+//                 return age.CompareTo(other.age);
+//             }
+//         }
+
+//         public static void Main(String[] arg)
+//         {
+//             List<One> data = new List<One>()
+//             {
+//               new One("Murthy",24),
+//               new One("Thanu",40),
+//               new One("evaro",000)  
+//             };
+//             data.Sort();
+//             foreach(One one in data)
+//             {
+//                 System.Console.WriteLine($"{one.name}-{one.age}");
+//             }
+//         }
+//     }
+
+// }
+
+
+// namespace FirstCsharpApp
+// {
+//     class One
+//     {
+//         public string Name{get;set;} = "";
+//         public int Age{get;set;}
+//         public int Salary{get; set;}
+//         public One(string name, int age,int salary)
+//         {
+//             Name = name;
+//             Age = age;
+//             Salary = salary;
+//         }    
+
+//     }
+//     class Two : IComparer<One>
+//     {
+//         public int Compare(One? x,One? y)
+//         {
+//             if(x==null || y == null)
+//             {
+//                 return 0;
+//             }
+//             else return x.Salary.CompareTo(y.Salary);
+//         }
+
+
+
+//     }
+//     class Three
+//     {
+//         public static void Main(String[] arge)
+//         {
+//             List<One> data = new List<One>()
+//         {
+//             new One("Murthy",21,45678),
+//             new One("She",21,45678),
+//             new One("SomeOne",21,45678)
+//         };
+//         data.Sort(new Two());
+//         foreach(One dat in data)
+//             {
+//                 System.Console.WriteLine($"{dat.Name}-{dat.Age}-{dat.Salary}");
+//             }
+//         }
+
+//     }
+// }
+
 namespace FirstCsharpApp
 {
-    class One : IComparable<One>
+    class One
     {
-        string name{get;set;}="";
-        int age{get;set;}
-        public One(string Name, int Age)
+        public static void Main(String[] args)
         {
-            name = Name;
-            age = Age;
-        }
-
-        public int CompareTo(One ? other)
-        {
-            if (other == null){
-                return 1;
-
-            }
-            else
+            ICollection<int> data = new List<int>()
             {
-                return age.CompareTo(other.age);
-            }
-        }
-
-        public static void Main(String[] arg)
-        {
-            List<One> data = new List<One>()
-            {
-              new One("Murthy",24),
-              new One("Thanu",40),
-              new One("evaro",000)  
+                10, 20, 30, 40, 50
             };
-            data.Sort();
-            foreach(One one in data)
+
+            foreach(int num in data)
             {
-                System.Console.WriteLine($"{one.name}-{one.age}");
+               System.Console.WriteLine(num); 
             }
         }
     }
-
 }
