@@ -26,6 +26,8 @@ using System.Xml;
 using System.Collections.Generic;
 using System.Net.Sockets;
 using System.Collections.ObjectModel;
+using System.Data;
+using System.Linq;
 
 // int Number = 20;
 // char a = 'M';
@@ -1368,7 +1370,81 @@ using System.Collections.ObjectModel;
 
 //Predicate<int> iseven = (number) => number%2==0;
 
-Predicate<int> Resume = (nu) => nu%2==0;
-System.Console.WriteLine(Resume(10));
-System.Console.WriteLine(Resume(101));
+// Predicate<int> Resume = (nu) => nu%2==0;
+// System.Console.WriteLine(Resume(10));
+// System.Console.WriteLine(Resume(101));
 
+// List<int> data = new List<int>()
+// {
+//     10, 20, 30, 40, 50
+// };
+
+// List<int> new_data = data.FindAll(num => num>25);
+// foreach(int num in new_data)
+// {
+//     System.Console.WriteLine(num);
+// }
+
+
+// List<int> salaries = new List<int>()
+// {
+//     10,20,30,11,35,21,32,15,17,19
+// };
+// List<int> Required = salaries
+//     .Where(salary => salary>15)
+//     .ToList();
+// foreach(int num in Required)
+// {
+//     System.Console.WriteLine(num);
+// }
+
+// var hikes = salaries.Select(num => num*2);
+
+// foreach(int num in hikes)
+// {
+//     System.Console.WriteLine(num);
+// }
+
+namespace FirstCsharpApp
+{
+    class Employee
+    {
+        public int Num { get; set; }
+        public string Name { get; set; } = "";
+        public int Age { get; set; }
+        public int Salary { get; set; }
+        public Employee(int num, string name, int age, int salary)
+        {
+            Name = name;
+            Age = age;
+            Num = num;
+            Salary = salary;
+        }
+    }
+    class Two
+    {
+        public static void Main(String[] args)
+        {
+            List<Employee> employees = new List<Employee>
+{
+    new Employee(1, "Murthy", 25, 50000),
+    new Employee(2, "Rahul", 28, 30000),
+    new Employee(3, "Arun", 23, 70000),
+    new Employee(4, "Kiran", 30, 25000),
+    new Employee(5, "Suresh", 26, 60000)
+};
+
+            var result = employees
+                .Where(e => e.Salary > 30000)
+                .OrderBy(e => e.Name)
+                .Select(e => e.Name);
+
+                foreach(string name in result)
+            {
+                System.Console.WriteLine(name);
+            }
+        }
+
+    }
+
+}
