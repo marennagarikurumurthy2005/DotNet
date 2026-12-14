@@ -1255,21 +1255,120 @@ using System.Collections.ObjectModel;
 //     }
 // }
 
-namespace FirstCsharpApp
-{
-    class One
-    {
-        public static void Main(String[] args)
-        {
-            ICollection<int> data = new List<int>()
-            {
-                10, 20, 30, 40, 50
-            };
+// namespace FirstCsharpApp
+// {
+//     class One
+//     {
+//         public static void Main(String[] args)
+//         {
+//             ICollection<int> data = new List<int>()
+//             {
+//                 10, 20, 30, 40, 50
+//             };
 
-            foreach(int num in data)
-            {
-               System.Console.WriteLine(num); 
-            }
-        }
-    }
-}
+//             foreach(int num in data)
+//             {
+//                System.Console.WriteLine(num); 
+//             }
+//         }
+//     }
+// }
+
+
+// namespace FirstCsharpApp
+// {
+//     delegate void MyDelegate();
+//     class One
+//     {
+//         public static void SayHello()
+//         {
+//             System.Console.WriteLine("Hello World");
+//         }
+
+//         public static void Main(String[] args)
+//         {
+//             MyDelegate action = SayHello;
+//             action();
+//         }
+//     }
+// }
+
+// namespace FirstCsharpApp
+// {
+//     delegate void MyDelegate(string Name);
+//     class One
+//     {
+//         public static string Name{get;set;} = "";
+//         public static  void PayBill(string name)
+//         {
+//             Name = name;
+//             System.Console.WriteLine($"Called {Name}");
+//         }
+//         public static void Main(String[] args)
+//         {
+//             MyDelegate action = PayBill;
+//             action("Rajesh");
+//         }
+//     }
+// }
+
+// namespace FirstCsharpApp
+// {
+//     delegate int MyDelegate(int a, int b);
+//     class One
+//     {
+//         static int PayBill(int price, int GST)
+//         {
+//            return price+GST; 
+//         }
+//         static void Main(String[] args)
+//         {
+//             MyDelegate action = PayBill;
+//             int total = action(100,20);
+//             System.Console.WriteLine(total);
+
+//         }
+//     }
+// }
+
+// namespace FirstCsharpApp
+// {
+
+//     delegate void MyDelegate();
+//     class One
+//     {
+//         static void PayBill(string name,
+//         )
+//     }
+// }
+
+// Built-in-deleligates
+
+// Action <string> action = name =>
+// {
+//   System.Console.WriteLine($"And all set {name}");  
+// };
+// action("Murthy");
+
+// Action action1 = () =>{System.Console.WriteLine("Column");};
+
+// Action <string,int> action2 =  (name,num)=>{
+//     System.Console.WriteLine(name);
+//     System.Console.WriteLine(num);
+// };
+// action2("Murthy",24);
+
+// Func<int, int, string> first = (a, b) =>
+// {
+//     int c = a+b;
+//     return $"{c}";
+// };
+// string knite = first(10,20);
+// System.Console.WriteLine(knite);
+
+//Predicate<int> iseven = (number) => number%2==0;
+
+Predicate<int> Resume = (nu) => nu%2==0;
+System.Console.WriteLine(Resume(10));
+System.Console.WriteLine(Resume(101));
+
