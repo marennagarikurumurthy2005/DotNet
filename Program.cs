@@ -1427,23 +1427,99 @@ namespace FirstCsharpApp
         {
             List<Employee> employees = new List<Employee>
 {
-    new Employee(1, "Murthy", 25, 50000),
+    new Employee(1, "Murthy", 22, 50000),
     new Employee(2, "Rahul", 28, 30000),
     new Employee(3, "Arun", 23, 70000),
     new Employee(4, "Kiran", 30, 25000),
-    new Employee(5, "Suresh", 26, 60000)
+    new Employee(5, "Suresh", 28, 60000)
 };
 
-            var result = employees
-                .Where(e => e.Salary > 30000)
-                .OrderBy(e => e.Name)
-                .Select(e => e.Name);
+            // var result = employees
+            //     .Where(e => e.Salary > 30000)
+            //     .OrderBy(e => e.Name)
+            //     .Select(e => e.Name);
 
-                foreach(string name in result)
+            //     foreach(string name in result)
+            // {
+            //     System.Console.WriteLine(name);
+            // }
+            // var result = employees.First(employee => employee.Salary>60000);
+            // System.Console.WriteLine(result.Name);
+            // var result = employees.FirstOrDefault(e => e.Age>40);
+            // if (result != null)
+            // {
+            //     System.Console.WriteLine(result.Name);
+
+            // }
+            // else
+            // {
+            //     System.Console.WriteLine("Nothing");
+            // }
+
+            // Employee employee = employees.Single(e => e.Num==6);
+            // System.Console.WriteLine(employee.Name);
+
+            // Employee? employee = employees.SingleOrDefault(e => e.Num==1);
+            // if (employee != null)
+            // {
+            //     System.Console.WriteLine(employee.Name);
+            // }
+            // else
+            // {
+            //     System.Console.WriteLine("Nothing");
+            // }
+            // var employee = employees.Any(e => e.Salary>50000);
+            // System.Console.WriteLine(employee);
+            // var employee = employees.All(e => e.Salary>50000);
+            // System.Console.WriteLine(employee);
+            // var employee = employees.GroupBy(e => e.Age);
+            // foreach(var group in employee)
+            // {   
+            //     System.Console.WriteLine("Group");
+            //     foreach(var data in group)
+            //     {
+            //         System.Console.WriteLine(data.Name);
+            //     }
+            // }
+            // var employee = employees
+            //     .OrderBy(e => e.Age)
+            //     .ThenBy(e => e.Name)
+            //     .ThenBy(e => e.Salary);
+            //     // .OrderByDescending(e => e.Num);
+
+            // foreach (var item in employee)
+            // {
+            //     System.Console.WriteLine(item.Name);
+            // }
+            //     List<int> nums = new List<int>()
+            //     {
+            //         10, 20, 30, 50, 30, 40, 20, 10
+            //     };
+            //     var data = nums.Distinct();
+            //     // foreach (var item in data)
+            //     // {
+            //     //     System.Console.WriteLine(item);
+            //     // }
+            //     var refine = data
+            //         .Skip(2)
+            //         .Take(2);
+            //     foreach(var sa in refine)
+            // {
+            //     System.Console.WriteLine(sa);
+            // }
+
+            var dicdata = employees.ToDictionary(e => e.Num);
+            for(int i = 1; i <= dicdata.Count; i++)
             {
-                System.Console.WriteLine(name);
+                // System.Console.WriteLine(i);
+                System.Console.WriteLine(dicdata[i]);
+                System.Console.WriteLine(dicdata[i].Name);
+                
             }
+
         }
+
+
 
     }
 
