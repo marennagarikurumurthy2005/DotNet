@@ -1508,16 +1508,48 @@ namespace FirstCsharpApp
             //     System.Console.WriteLine(sa);
             // }
 
-            var dicdata = employees.ToDictionary(e => e.Num);
-            for(int i = 1; i <= dicdata.Count; i++)
-            {
-                // System.Console.WriteLine(i);
-                System.Console.WriteLine(dicdata[i]);
-                System.Console.WriteLine(dicdata[i].Name);
+            // var dicdata = employees.ToDictionary(e => e.Num);
+            // for(int i = 1; i <= dicdata.Count; i++)
+            // {
+            //     // System.Console.WriteLine(i);
+            //     System.Console.WriteLine(dicdata[i]);
+            //     System.Console.WriteLine(dicdata[i].Name);
                 
+            // }
+            // var data = 
+            //     from e in employees
+            //     where e.Salary>50000
+            //     orderby e.Name
+            //     select e.Name;
+                
+            // foreach(var soc in data)
+            // {
+            //     System.Console.WriteLine(soc);
+            // }
+        
+            List<int> nums = new List<int>()
+            {
+                10, 20, 30, 40, 50
+            };
+            var nuns = nums.Where(n => n>25).ToList();
+            nums.Add(35);
+            foreach(int num in nuns)
+            {
+                System.Console.WriteLine(num);
             }
-
+            // List<int> nums = new List<int>()
+            // {
+            //     10, 20, 30, 40, 50
+            // };
+            // var nuns = nums.Where(n => n>25);
+            // nums.Add(35);
+            // foreach(int num in nuns)
+            // {
+            //     System.Console.WriteLine(num);
+            // }
+            
         }
+
 
 
 
