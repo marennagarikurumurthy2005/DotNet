@@ -1405,154 +1405,237 @@ using System.Linq;
 //     System.Console.WriteLine(num);
 // }
 
+// namespace FirstCsharpApp
+// {
+//     class Employee
+//     {
+//         public int Num { get; set; }
+//         public string Name { get; set; } = "";
+//         public int Age { get; set; }
+//         public int Salary { get; set; }
+//         public Employee(int num, string name, int age, int salary)
+//         {
+//             Name = name;
+//             Age = age;
+//             Num = num;
+//             Salary = salary;
+//         }
+//     }
+//     class Two
+//     {
+//         public static void Main(String[] args)
+//         {
+//             List<Employee> employees = new List<Employee>
+// {
+//     new Employee(1, "Murthy", 22, 50000),
+//     new Employee(2, "Rahul", 28, 30000),
+//     new Employee(3, "Arun", 23, 70000),
+//     new Employee(4, "Kiran", 30, 25000),
+//     new Employee(5, "Suresh", 28, 60000)
+// };
+
+//             // var result = employees
+//             //     .Where(e => e.Salary > 30000)
+//             //     .OrderBy(e => e.Name)
+//             //     .Select(e => e.Name);
+
+//             //     foreach(string name in result)
+//             // {
+//             //     System.Console.WriteLine(name);
+//             // }
+//             // var result = employees.First(employee => employee.Salary>60000);
+//             // System.Console.WriteLine(result.Name);
+//             // var result = employees.FirstOrDefault(e => e.Age>40);
+//             // if (result != null)
+//             // {
+//             //     System.Console.WriteLine(result.Name);
+
+//             // }
+//             // else
+//             // {
+//             //     System.Console.WriteLine("Nothing");
+//             // }
+
+//             // Employee employee = employees.Single(e => e.Num==6);
+//             // System.Console.WriteLine(employee.Name);
+
+//             // Employee? employee = employees.SingleOrDefault(e => e.Num==1);
+//             // if (employee != null)
+//             // {
+//             //     System.Console.WriteLine(employee.Name);
+//             // }
+//             // else
+//             // {
+//             //     System.Console.WriteLine("Nothing");
+//             // }
+//             // var employee = employees.Any(e => e.Salary>50000);
+//             // System.Console.WriteLine(employee);
+//             // var employee = employees.All(e => e.Salary>50000);
+//             // System.Console.WriteLine(employee);
+//             // var employee = employees.GroupBy(e => e.Age);
+//             // foreach(var group in employee)
+//             // {   
+//             //     System.Console.WriteLine("Group");
+//             //     foreach(var data in group)
+//             //     {
+//             //         System.Console.WriteLine(data.Name);
+//             //     }
+//             // }
+//             // var employee = employees
+//             //     .OrderBy(e => e.Age)
+//             //     .ThenBy(e => e.Name)
+//             //     .ThenBy(e => e.Salary);
+//             //     // .OrderByDescending(e => e.Num);
+
+//             // foreach (var item in employee)
+//             // {
+//             //     System.Console.WriteLine(item.Name);
+//             // }
+//             //     List<int> nums = new List<int>()
+//             //     {
+//             //         10, 20, 30, 50, 30, 40, 20, 10
+//             //     };
+//             //     var data = nums.Distinct();
+//             //     // foreach (var item in data)
+//             //     // {
+//             //     //     System.Console.WriteLine(item);
+//             //     // }
+//             //     var refine = data
+//             //         .Skip(2)
+//             //         .Take(2);
+//             //     foreach(var sa in refine)
+//             // {
+//             //     System.Console.WriteLine(sa);
+//             // }
+
+//             // var dicdata = employees.ToDictionary(e => e.Num);
+//             // for(int i = 1; i <= dicdata.Count; i++)
+//             // {
+//             //     // System.Console.WriteLine(i);
+//             //     System.Console.WriteLine(dicdata[i]);
+//             //     System.Console.WriteLine(dicdata[i].Name);
+                
+//             // }
+//             // var data = 
+//             //     from e in employees
+//             //     where e.Salary>50000
+//             //     orderby e.Name
+//             //     select e.Name;
+                
+//             // foreach(var soc in data)
+//             // {
+//             //     System.Console.WriteLine(soc);
+//             // }
+        
+//             // List<int> nums = new List<int>()
+//             // {
+//             //     10, 20, 30, 40, 50
+//             // };
+//             // var nuns = nums.Where(n => n>25).ToList();
+//             // nums.Add(35);
+//             // foreach(int num in nuns)
+//             // {
+//             //     System.Console.WriteLine(num);
+//             // }
+//             // List<int> nums = new List<int>()
+//             // {
+//             //     10, 20, 30, 40, 50
+//             // };
+//             // var nuns = nums.Where(n => n>25);
+//             // nums.Add(35);
+//             // foreach(int num in nuns)
+//             // {
+//             //     System.Console.WriteLine(num);
+//             // }
+
+
+            
+//         }
+
+
+
+
+//     }
+
+// }
+
+
 namespace FirstCsharpApp
 {
-    class Employee
+    class One
     {
-        public int Num { get; set; }
-        public string Name { get; set; } = "";
-        public int Age { get; set; }
-        public int Salary { get; set; }
-        public Employee(int num, string name, int age, int salary)
+        // static async Task Main(String[] args)
+        // {
+        //     System.Console.WriteLine("Main Started");
+        //     Task task = GetData();
+        //     System.Console.WriteLine("Doing other work");
+        //     await task;
+        //     System.Console.WriteLine("Completed");
+            
+        // }
+        // static async Task GetData()
+        // {
+        //     System.Console.WriteLine("Im Doing well");
+
+        //     await Task.Delay(3000);
+
+        //     System.Console.WriteLine("Thread returned");
+        // }
+
+
+        static async Task Main(String[] args)
         {
-            Name = name;
-            Age = age;
-            Num = num;
-            Salary = salary;
-        }
-    }
-    class Two
-    {
-        public static void Main(String[] args)
-        {
-            List<Employee> employees = new List<Employee>
-{
-    new Employee(1, "Murthy", 22, 50000),
-    new Employee(2, "Rahul", 28, 30000),
-    new Employee(3, "Arun", 23, 70000),
-    new Employee(4, "Kiran", 30, 25000),
-    new Employee(5, "Suresh", 28, 60000)
-};
+            // System.Console.WriteLine("Thread started");
+            // string name = Console.ReadLine()!;
+            // Task<int> task = Getdata(name);
+            // System.Console.WriteLine("still loading");
+            // var result = await task;
+            // System.Console.WriteLine(result);
+            // System.Console.WriteLine("Task completed");
 
-            // var result = employees
-            //     .Where(e => e.Salary > 30000)
-            //     .OrderBy(e => e.Name)
-            //     .Select(e => e.Name);
-
-            //     foreach(string name in result)
-            // {
-            //     System.Console.WriteLine(name);
-            // }
-            // var result = employees.First(employee => employee.Salary>60000);
-            // System.Console.WriteLine(result.Name);
-            // var result = employees.FirstOrDefault(e => e.Age>40);
-            // if (result != null)
-            // {
-            //     System.Console.WriteLine(result.Name);
-
-            // }
-            // else
-            // {
-            //     System.Console.WriteLine("Nothing");
-            // }
-
-            // Employee employee = employees.Single(e => e.Num==6);
-            // System.Console.WriteLine(employee.Name);
-
-            // Employee? employee = employees.SingleOrDefault(e => e.Num==1);
-            // if (employee != null)
-            // {
-            //     System.Console.WriteLine(employee.Name);
-            // }
-            // else
-            // {
-            //     System.Console.WriteLine("Nothing");
-            // }
-            // var employee = employees.Any(e => e.Salary>50000);
-            // System.Console.WriteLine(employee);
-            // var employee = employees.All(e => e.Salary>50000);
-            // System.Console.WriteLine(employee);
-            // var employee = employees.GroupBy(e => e.Age);
-            // foreach(var group in employee)
-            // {   
-            //     System.Console.WriteLine("Group");
-            //     foreach(var data in group)
-            //     {
-            //         System.Console.WriteLine(data.Name);
-            //     }
-            // }
-            // var employee = employees
-            //     .OrderBy(e => e.Age)
-            //     .ThenBy(e => e.Name)
-            //     .ThenBy(e => e.Salary);
-            //     // .OrderByDescending(e => e.Num);
-
-            // foreach (var item in employee)
-            // {
-            //     System.Console.WriteLine(item.Name);
-            // }
-            //     List<int> nums = new List<int>()
-            //     {
-            //         10, 20, 30, 50, 30, 40, 20, 10
-            //     };
-            //     var data = nums.Distinct();
-            //     // foreach (var item in data)
-            //     // {
-            //     //     System.Console.WriteLine(item);
-            //     // }
-            //     var refine = data
-            //         .Skip(2)
-            //         .Take(2);
-            //     foreach(var sa in refine)
-            // {
-            //     System.Console.WriteLine(sa);
-            // }
-
-            // var dicdata = employees.ToDictionary(e => e.Num);
-            // for(int i = 1; i <= dicdata.Count; i++)
-            // {
-            //     // System.Console.WriteLine(i);
-            //     System.Console.WriteLine(dicdata[i]);
-            //     System.Console.WriteLine(dicdata[i].Name);
-                
-            // }
-            // var data = 
-            //     from e in employees
-            //     where e.Salary>50000
-            //     orderby e.Name
-            //     select e.Name;
-                
-            // foreach(var soc in data)
-            // {
-            //     System.Console.WriteLine(soc);
-            // }
-        
-            List<int> nums = new List<int>()
+            System.Console.WriteLine("Thread Started");
+            Task<long> task = Task.Run(() =>
+            {   long total = 0;
+                for(long i = 0; i <= 10000000000; i++)
+                {
+                    total+=i;
+                }
+                return total;
+            });
+            while (!task.IsCompleted)
             {
-                10, 20, 30, 40, 50
-            };
-            var nuns = nums.Where(n => n>25).ToList();
-            nums.Add(35);
-            foreach(int num in nuns)
-            {
-                System.Console.WriteLine(num);
+                System.Console.WriteLine("Main thread is still working in the background");
+                await Task.Delay(1000);
             }
-            // List<int> nums = new List<int>()
-            // {
-            //     10, 20, 30, 40, 50
-            // };
-            // var nuns = nums.Where(n => n>25);
-            // nums.Add(35);
-            // foreach(int num in nuns)
-            // {
-            //     System.Console.WriteLine(num);
-            // }
+
+            long res = await task;
+            System.Console.WriteLine(res);
+            System.Console.WriteLine("Completed");
+
+            
+        }
+
+        static async Task<int> Getdata(string name)
+        {
+            System.Console.WriteLine("Loading data");
+            Dictionary<string,int> data = new Dictionary<string, int>();
+            data.Add("Murthy",6000);
+            data.Add("She",6300);
+           
+           await Task.Delay(5000);
+
+           if(data.TryGetValue(name, out int salary))
+            {
+                return salary;
+            }
+            return (0);
+            
             
         }
 
 
 
 
+        //
     }
-
 }
