@@ -1560,82 +1560,330 @@ using System.Linq;
 // }
 
 
+// namespace FirstCsharpApp
+// {
+//     class One
+//     {
+//         // static async Task Main(String[] args)
+//         // {
+//         //     System.Console.WriteLine("Main Started");
+//         //     Task task = GetData();
+//         //     System.Console.WriteLine("Doing other work");
+//         //     await task;
+//         //     System.Console.WriteLine("Completed");
+            
+//         // }
+//         // static async Task GetData()
+//         // {
+//         //     System.Console.WriteLine("Im Doing well");
+
+//         //     await Task.Delay(3000);
+
+//         //     System.Console.WriteLine("Thread returned");
+//         // }
+
+
+//         static async Task Main(String[] args)
+//         {
+//             // System.Console.WriteLine("Thread started");
+//             // string name = Console.ReadLine()!;
+//             // Task<int> task = Getdata(name);
+//             // System.Console.WriteLine("still loading");
+//             // var result = await task;
+//             // System.Console.WriteLine(result);
+//             // System.Console.WriteLine("Task completed");
+
+//             System.Console.WriteLine("Thread Started");
+//             Task<long> task = Task.Run(() =>
+//             {   long total = 0;
+//                 for(long i = 0; i <= 10000000000; i++)
+//                 {
+//                     total+=i;
+//                 }
+//                 return total;
+//             });
+//             while (!task.IsCompleted)
+//             {
+//                 System.Console.WriteLine("Main thread is still working in the background");
+//                 await Task.Delay(1000);
+//             }
+
+//             long res = await task;
+//             System.Console.WriteLine(res);
+//             System.Console.WriteLine("Completed");
+
+            
+//         }
+
+//         static async Task<int> Getdata(string name)
+//         {
+//             System.Console.WriteLine("Loading data");
+//             Dictionary<string,int> data = new Dictionary<string, int>();
+//             data.Add("Murthy",6000);
+//             data.Add("She",6300);
+           
+//            await Task.Delay(5000);
+
+//            if(data.TryGetValue(name, out int salary))
+//             {
+//                 return salary;
+//             }
+//             return (0);
+            
+            
+//         }
+
+
+
+
+//         //
+//     }
+// }
+
+// namespace FirstCsharpApp
+// {
+//     class One
+//     {
+//         static async Task Main(String[] args)
+//         {
+//             System.Console.WriteLine("work started");
+//             // await Method1();
+//             // await Method2();
+//             // await Method3();
+//             Task<string> task1 = Method1();
+//             Task <int> task2 = Method2();
+//             Task <int> task3 = Method3();
+//             await Task.WhenAny(task1,task2,task3);
+//             System.Console.WriteLine("First OP completed");
+//             // System.Console.WriteLine(await task1);
+//             // System.Console.WriteLine(await task2);
+//             // System.Console.WriteLine(await task3);
+
+//             System.Console.WriteLine("Work ended");
+//         }
+//         static async Task<string> Method1()
+//         {
+//             System.Console.WriteLine("Started m1");
+//             await Task.Delay(2900);
+//             System.Console.WriteLine("completed m1");
+//             // return Task.FromResult("Murthy");
+//             return "Murthy";
+//         }
+//         static async Task<int> Method2()
+//         {
+//             System.Console.WriteLine("m2 started");
+//             await Task.Delay(3500);
+//             System.Console.WriteLine("m2 ended");
+//             return (10);
+//         }
+//         static async Task<int> Method3()
+//         {
+//             System.Console.WriteLine("M3 started");
+//             await Task.Delay(3000);
+//             System.Console.WriteLine("m3 ended");
+//             return 20;
+//         }
+//         // static async Task Method1()
+//         // {
+//         //     System.Console.WriteLine("Started m1");
+//         //     await Task.Delay(3000);
+//         //     System.Console.WriteLine("completed m1");
+//         // }
+//         // static async Task Method2()
+//         // {
+//         //     System.Console.WriteLine("m2 started");
+//         //     await Task.Delay(3000);
+//         //     System.Console.WriteLine("m2 ended");
+//         // }
+//         // static async Task Method3()
+//         // {
+//         //     System.Console.WriteLine("M3 started");
+//         //     await Task.Delay(3000);
+//         //     System.Console.WriteLine("m3 ended");
+//         // }
+
+
+
+//     }
+// }
+// namespace FirstCsharpApp
+// {
+//     class One
+//     {
+//         static async Task Main(String[] args)
+//         {
+//             System.Console.WriteLine("work started");
+//             // await Method1();
+//             // await Method2();
+//             // await Method3();
+//             Task<string> task1 = Method1();
+//             Task <int> task2 = Method2();
+//             Task <int> task3 = Method3();
+//             await Task.WhenAll(task1,task2,task3);
+//             System.Console.WriteLine(await task1);
+//             System.Console.WriteLine(await task2);
+//             System.Console.WriteLine(await task3);
+
+//             System.Console.WriteLine("Work ended");
+//         }
+//         static async Task<string> Method1()
+//         {
+//             System.Console.WriteLine("Started m1");
+//             await Task.Delay(3000);
+//             System.Console.WriteLine("completed m1");
+//             // return Task.FromResult("Murthy");
+//             return "Murthy";
+//         }
+//         static async Task<int> Method2()
+//         {
+//             System.Console.WriteLine("m2 started");
+//             await Task.Delay(3000);
+//             System.Console.WriteLine("m2 ended");
+//             return (10);
+//         }
+//         static async Task<int> Method3()
+//         {
+//             System.Console.WriteLine("M3 started");
+//             await Task.Delay(3000);
+//             System.Console.WriteLine("m3 ended");
+//             return 20;
+//         }
+//         // static async Task Method1()
+//         // {
+//         //     System.Console.WriteLine("Started m1");
+//         //     await Task.Delay(3000);
+//         //     System.Console.WriteLine("completed m1");
+//         // }
+//         // static async Task Method2()
+//         // {
+//         //     System.Console.WriteLine("m2 started");
+//         //     await Task.Delay(3000);
+//         //     System.Console.WriteLine("m2 ended");
+//         // }
+//         // static async Task Method3()
+//         // {
+//         //     System.Console.WriteLine("M3 started");
+//         //     await Task.Delay(3000);
+//         //     System.Console.WriteLine("m3 ended");
+//         // }
+
+
+
+//     }
+// }
+
+
+// namespace FirstCsharpApp
+// {
+//     class One
+//     {
+//         public static async Task Main(String[] args)
+//         {
+//             // int num = 0;
+//             // try
+//             // {
+//             //     int res = 10/num;
+//             //     System.Console.WriteLine(res);
+//             // }
+//             // catch (Exception e)
+//             // {
+
+//             //     System.Console.WriteLine(e.Message);
+//             // }
+//             try
+//             {
+//                 // Task task = GetData();
+//                 await GetData();
+//                 System.Console.WriteLine("stunning");
+//             }
+//             catch (Exception e)
+//             {
+//                 System.Console.WriteLine(e.Message);
+//             }
+             
+
+
+//         //
+//         }
+//         static async Task GetData()
+//         {
+//             System.Console.WriteLine("Started");
+//             await Task.Delay(3000);
+//             System.Console.WriteLine("Ended");
+//             throw new Exception("Server loading failed");
+//         }
+//     }
+// }
+
+// namespace FirstCsharpApp
+// {
+//     class One
+//     {
+//         public static async Task Main(String[] args)
+//         {
+//             CancellationTokenSource token = new CancellationTokenSource();
+//             try
+//             {
+//                 await GetRes();
+//             }
+//             catch (Exception e)
+//             {
+                
+//                 System.Console.WriteLine(e.Message);
+//                 token.Cancel();
+//             }
+//             token.Dispose();
+//         }
+//         static async Task GetRes()
+//         {
+//             System.Console.WriteLine("Hmm");
+//             System.Console.Write("Enter Number:");
+//             int num = Convert.ToInt32(Console.ReadLine())!;
+//             if (num <= 0)
+//             {
+                
+//             }
+//             else
+//             {
+//                 System.Console.WriteLine("Y'r champ");
+//             }
+//             System.Console.WriteLine("Forget and enjoy");
+            
+//         }
+//     }
+// }
+
 namespace FirstCsharpApp
 {
     class One
     {
-        // static async Task Main(String[] args)
-        // {
-        //     System.Console.WriteLine("Main Started");
-        //     Task task = GetData();
-        //     System.Console.WriteLine("Doing other work");
-        //     await task;
-        //     System.Console.WriteLine("Completed");
-            
-        // }
-        // static async Task GetData()
-        // {
-        //     System.Console.WriteLine("Im Doing well");
-
-        //     await Task.Delay(3000);
-
-        //     System.Console.WriteLine("Thread returned");
-        // }
-
-
         static async Task Main(String[] args)
         {
-            // System.Console.WriteLine("Thread started");
-            // string name = Console.ReadLine()!;
-            // Task<int> task = Getdata(name);
-            // System.Console.WriteLine("still loading");
-            // var result = await task;
-            // System.Console.WriteLine(result);
-            // System.Console.WriteLine("Task completed");
+            CancellationTokenSource token = new CancellationTokenSource();
 
-            System.Console.WriteLine("Thread Started");
-            Task<long> task = Task.Run(() =>
-            {   long total = 0;
-                for(long i = 0; i <= 10000000000; i++)
-                {
-                    total+=i;
-                }
-                return total;
-            });
-            while (!task.IsCompleted)
+            Task task = GetData(token.Token);
+
+            await Task.Delay(7000);
+
+            token.Cancel();
+
+            try
             {
-                System.Console.WriteLine("Main thread is still working in the background");
-                await Task.Delay(1000);
+                await task;
+                System.Console.WriteLine("Task Completed");
+            }
+            catch(TaskCanceledException)
+            {
+                System.Console.WriteLine("Canceled Task");
             }
 
-            long res = await task;
-            System.Console.WriteLine(res);
-            System.Console.WriteLine("Completed");
-
-            
         }
-
-        static async Task<int> Getdata(string name)
+        static async Task GetData(CancellationToken token)
         {
-            System.Console.WriteLine("Loading data");
-            Dictionary<string,int> data = new Dictionary<string, int>();
-            data.Add("Murthy",6000);
-            data.Add("She",6300);
-           
-           await Task.Delay(5000);
+            System.Console.WriteLine("Ready");
+            await Task.Delay(5000,token);
+            System.Console.WriteLine("Ended");
 
-           if(data.TryGetValue(name, out int salary))
-            {
-                return salary;
-            }
-            return (0);
-            
-            
         }
-
-
-
-
-        //
     }
 }
