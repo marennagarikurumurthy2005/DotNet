@@ -28,6 +28,7 @@ using System.Net.Sockets;
 using System.Collections.ObjectModel;
 using System.Data;
 using System.Linq;
+using System.Security.Cryptography;
 
 // int Number = 20;
 // char a = 'M';
@@ -1514,19 +1515,19 @@ using System.Linq;
 //             //     // System.Console.WriteLine(i);
 //             //     System.Console.WriteLine(dicdata[i]);
 //             //     System.Console.WriteLine(dicdata[i].Name);
-                
+
 //             // }
 //             // var data = 
 //             //     from e in employees
 //             //     where e.Salary>50000
 //             //     orderby e.Name
 //             //     select e.Name;
-                
+
 //             // foreach(var soc in data)
 //             // {
 //             //     System.Console.WriteLine(soc);
 //             // }
-        
+
 //             // List<int> nums = new List<int>()
 //             // {
 //             //     10, 20, 30, 40, 50
@@ -1549,7 +1550,7 @@ using System.Linq;
 //             // }
 
 
-            
+
 //         }
 
 
@@ -1571,7 +1572,7 @@ using System.Linq;
 //         //     System.Console.WriteLine("Doing other work");
 //         //     await task;
 //         //     System.Console.WriteLine("Completed");
-            
+
 //         // }
 //         // static async Task GetData()
 //         // {
@@ -1612,7 +1613,7 @@ using System.Linq;
 //             System.Console.WriteLine(res);
 //             System.Console.WriteLine("Completed");
 
-            
+
 //         }
 
 //         static async Task<int> Getdata(string name)
@@ -1621,7 +1622,7 @@ using System.Linq;
 //             Dictionary<string,int> data = new Dictionary<string, int>();
 //             data.Add("Murthy",6000);
 //             data.Add("She",6300);
-           
+
 //            await Task.Delay(5000);
 
 //            if(data.TryGetValue(name, out int salary))
@@ -1629,8 +1630,8 @@ using System.Linq;
 //                 return salary;
 //             }
 //             return (0);
-            
-            
+
+
 //         }
 
 
@@ -1800,7 +1801,7 @@ using System.Linq;
 //             {
 //                 System.Console.WriteLine(e.Message);
 //             }
-             
+
 
 
 //         //
@@ -1828,7 +1829,7 @@ using System.Linq;
 //             }
 //             catch (Exception e)
 //             {
-                
+
 //                 System.Console.WriteLine(e.Message);
 //                 token.Cancel();
 //             }
@@ -1841,49 +1842,154 @@ using System.Linq;
 //             int num = Convert.ToInt32(Console.ReadLine())!;
 //             if (num <= 0)
 //             {
-                
+
 //             }
 //             else
 //             {
 //                 System.Console.WriteLine("Y'r champ");
 //             }
 //             System.Console.WriteLine("Forget and enjoy");
-            
+
 //         }
 //     }
 // }
 
+// namespace FirstCsharpApp
+// {
+//     class One
+//     {
+//         static async Task Main(String[] args)
+//         {
+//             CancellationTokenSource token = new CancellationTokenSource();
+
+//             Task task = GetData(token.Token);
+
+//             await Task.Delay(7000);
+
+//             token.Cancel();
+
+//             try
+//             {
+//                 await task;
+//                 System.Console.WriteLine("Task Completed");
+//             }
+//             catch(TaskCanceledException)
+//             {
+//                 System.Console.WriteLine("Canceled Task");
+//             }
+
+//         }
+//         static async Task GetData(CancellationToken token)
+//         {
+//             System.Console.WriteLine("Ready");
+//             await Task.Delay(5000,token);
+//             System.Console.WriteLine("Ended");
+
+//         }
+//     }
+// }
+
+
+// namespace FirstCsharpApp
+// {
+//     class One
+//     {
+//         public static void Main(String[] args)
+//         {
+//             // try
+//             // {
+
+//             //     System.Console.Write("Enter num1: ");
+//             //     int num1 = Convert.ToInt32(Console.ReadLine());
+//             //     System.Console.Write("Enter num2: ");
+//             //     int num2 = Convert.ToInt32(Console.ReadLine());
+//             //     int num3 = num1 / num2;
+//             //     System.Console.WriteLine(num3);
+//             // }
+//             // catch (FormatException)
+//             // {
+//             //     System.Console.WriteLine("Input format wrong");
+//             // }
+//             // catch (DivideByZeroException)
+//             // {
+//             //     System.Console.WriteLine("Zero division error");
+//             // }
+//             // catch (Exception e)
+//             // {
+//             //     System.Console.WriteLine($"General {e.Message}");
+//             // }
+//             // finally
+//             // {
+//             //     System.Console.WriteLine("Exicution completed");
+//             // }
+
+//                 int age = 150;
+//             try
+//             {
+//                 if (age <= 18)
+//                 {
+//                     throw new Exception("Age must be Greaterthan 18");
+//                 }
+//                 else
+//                 {
+//                     System.Console.WriteLine("Yeah uhhhh ready to vote");
+//                 }
+//             }
+//             catch(Exception e)
+//             {
+//                 System.Console.WriteLine(e.Message);
+//             }
+
+
+//             //
+//         }
+//     }
+// }
+
+
 namespace FirstCsharpApp
 {
-    class One
+    class InsufficientBalanceException : Exception
     {
-        static async Task Main(String[] args)
+        public InsufficientBalanceException(string msg):base(msg)
         {
-            CancellationTokenSource token = new CancellationTokenSource();
-
-            Task task = GetData(token.Token);
-
-            await Task.Delay(7000);
-
-            token.Cancel();
+            
+        }
+    }
+    class Banking
+    {
+        int balance = 5000;
+        public void Withdraw(int amount)
+        {
+            if (amount < balance)
+            {
+                balance-=amount;
+                System.Console.WriteLine("Withdraw success");
+                System.Console.WriteLine($"Remaining{balance}");
+            }
+            else
+            {
+                System.Console.WriteLine(balance);
+                throw new InsufficientBalanceException("Balence thakkuvga unnayi babai");
+                
+            }
+        }
+    }
+    class Caller
+    {
+        public static void Main(String[] args)
+        {
+            Banking obj = new Banking();
 
             try
             {
-                await task;
-                System.Console.WriteLine("Task Completed");
+               obj.Withdraw(7000); 
             }
-            catch(TaskCanceledException)
+            catch(Exception e)
             {
-                System.Console.WriteLine("Canceled Task");
+                System.Console.WriteLine(e.Message);
             }
-
-        }
-        static async Task GetData(CancellationToken token)
-        {
-            System.Console.WriteLine("Ready");
-            await Task.Delay(5000,token);
-            System.Console.WriteLine("Ended");
-
+            
         }
     }
 }
