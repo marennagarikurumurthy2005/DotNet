@@ -29,6 +29,7 @@ using System.Collections.ObjectModel;
 using System.Data;
 using System.Linq;
 using System.Security.Cryptography;
+using System.Text;
 
 // int Number = 20;
 // char a = 'M';
@@ -1947,48 +1948,70 @@ using System.Security.Cryptography;
 // }
 
 
+// namespace FirstCsharpApp
+// {
+//     class InsufficientBalanceException : Exception
+//     {
+//         public InsufficientBalanceException(string msg):base(msg)
+//         {
+
+//         }
+//     }
+//     class Banking
+//     {
+//         int balance = 5000;
+//         public void Withdraw(int amount)
+//         {
+//             if (amount < balance)
+//             {
+//                 balance-=amount;
+//                 System.Console.WriteLine("Withdraw success");
+//                 System.Console.WriteLine($"Remaining{balance}");
+//             }
+//             else
+//             {
+//                 System.Console.WriteLine(balance);
+//                 throw new InsufficientBalanceException("Balence thakkuvga unnayi babai");
+
+//             }
+//         }
+//     }
+//     class Caller
+//     {
+//         public static void Main(String[] args)
+//         {
+//             Banking obj = new Banking();
+
+//             try
+//             {
+//                obj.Withdraw(7000); 
+//             }
+//             catch(Exception e)
+//             {
+//                 System.Console.WriteLine(e.Message);
+//             }
+
+//         }
+//     }
+// }
+
+
 namespace FirstCsharpApp
 {
-    class InsufficientBalanceException : Exception
-    {
-        public InsufficientBalanceException(string msg):base(msg)
-        {
-            
-        }
-    }
-    class Banking
-    {
-        int balance = 5000;
-        public void Withdraw(int amount)
-        {
-            if (amount < balance)
-            {
-                balance-=amount;
-                System.Console.WriteLine("Withdraw success");
-                System.Console.WriteLine($"Remaining{balance}");
-            }
-            else
-            {
-                System.Console.WriteLine(balance);
-                throw new InsufficientBalanceException("Balence thakkuvga unnayi babai");
-                
-            }
-        }
-    }
-    class Caller
+    class One
     {
         public static void Main(String[] args)
         {
-            Banking obj = new Banking();
-
-            try
-            {
-               obj.Withdraw(7000); 
-            }
-            catch(Exception e)
-            {
-                System.Console.WriteLine(e.Message);
-            }
+            // FileStream fs = File.Create("sample.txt");
+            FileStream fs = File.Open("sample.txt", FileMode.Open, FileAccess.ReadWrite);
+            // byte[] data = Encoding.UTF8.GetBytes("Hello World");
+            // fs.Write(data,0,data.Length);
+            // // fs.Write("Hello world");
+            // fs.Close();
+            byte[] encoded = new byte[fs.Length];
+            fs.ReadExactly(encoded,0,encoded.Length);
+            string decoded_data = Encoding.UTF8.GetString(encoded);
+            System.Console.WriteLine(decoded_data);
             
         }
     }
